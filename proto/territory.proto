@@ -1,0 +1,9 @@
+syntax = "proto3";
+package territory;
+
+service Territory {
+  rpc SubmitEvent(Event) returns (Ack);
+}
+
+message Event { string type = 1; string actor = 2; string node_id = 3; int64 ts = 4; }
+message Ack   { bool ok = 1; string reason = 2; }

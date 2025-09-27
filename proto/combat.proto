@@ -1,0 +1,17 @@
+syntax = "proto3";
+package combat;
+
+service Combat {
+  rpc SubmitInput(InputTick) returns (Ack);
+  rpc SubmitHit(HitReq) returns (HitAck);
+  rpc GetSnapshot(SnapReq) returns (Snapshot);
+}
+
+message InputTick { bytes payload = 1; uint32 seq = 2; int64 client_ts = 3; }
+message Ack       { bool ok = 1; string reason = 2; }
+
+message HitReq  { string shooter_id = 1; string target_id = 2; int64 client_ts = 3; uint32 seed = 4; }
+message HitAck  { bool accepted = 1; uint32 dmg = 2; string reason = 3; }
+
+message SnapReq  { uint32 since_seq = 1; }
+message Snapshot { bytes state_delta = 1; uint32 last_seq = 2; }

@@ -1,0 +1,17 @@
+syntax = "proto3";
+package inventory;
+
+service Inventory {
+  rpc Craft(CraftReq) returns (CraftAck);
+  rpc InfuseMod(InfuseReq) returns (InfuseAck);
+  rpc ClaimDrop(ClaimReq) returns (ClaimAck);
+}
+
+message CraftReq  { string player_id = 1; string recipe = 2; string idempotency = 3; }
+message CraftAck  { bool ok = 1; string item_id = 2; string reason = 3; }
+
+message InfuseReq { string item_id = 1; string mod_id = 2; string idempotency = 3; }
+message InfuseAck { bool ok = 1; string reason = 2; }
+
+message ClaimReq  { string drop_id = 1; string idempotency = 2; }
+message ClaimAck  { bool ok = 1; string reason = 2; }
